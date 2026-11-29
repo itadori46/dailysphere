@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DailySphere — clear stories, fresh perspectives, and useful updates.">
+<title>DailySphere — Stories that matter</title>
+<style>
+:root{--ink:#182230;--muted:#657386;--line:#e7ebf0;--paper:#fff;--soft:#f5f7fa;--accent:#246bce;--accent2:#eaf2ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#ffffffed;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-size:1.45rem;font-weight:850;letter-spacing:-.06em}.brand span{color:var(--accent)}.navlinks{display:flex;gap:25px;color:#526174;font-size:.94rem}.navlinks a:hover{color:var(--accent)}
+.menu{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:7px 11px}
+.hero{padding:68px 0 48px;background:linear-gradient(180deg,#f7faff 0%,#fff 100%)}.eyebrow{color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.04;letter-spacing:-.065em;max-width:760px;margin:13px 0 17px}.hero p{max-width:600px;color:var(--muted);font-size:1.1rem;margin:0 0 26px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.primary{background:var(--accent);color:white}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}.btn:hover{transform:translateY(-1px);filter:brightness(.98)}
+main{padding:36px 0 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.section-head h2{font-size:1.65rem;letter-spacing:-.04em;margin:0}.section-head p{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+.tools{display:flex;gap:12px;align-items:center;margin:25px 0 23px;flex-wrap:wrap}.search{flex:1;min-width:220px;position:relative}.search input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 40px;outline:none}.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent2)}.search:before{content:"⌕";position:absolute;left:14px;top:5px;font-size:1.5rem;color:var(--muted)}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;color:#536174;border-radius:999px;padding:8px 13px;font-size:.87rem;cursor:pointer}.filter.active,.filter:hover{background:var(--accent2);border-color:#c8dcff;color:#1456aa}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:white;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #1822300d}.thumb{height:170px;display:grid;place-items:center;font-size:3.5rem;background:linear-gradient(135deg,#e8f1ff,#f5f8fc)}.thumb.tech{background:linear-gradient(135deg,#e5f3f1,#f4faf8)}.thumb.learn{background:linear-gradient(135deg,#fff1df,#fff9f0)}.thumb.world{background:linear-gradient(135deg,#f0eaff,#faf7ff)}.thumb.life{background:linear-gradient(135deg,#ffeaf0,#fff7f9)}.cardbody{padding:18px}.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:800}.card h3{font-size:1.14rem;line-height:1.35;letter-spacing:-.025em;margin:8px 0}.card p{font-size:.9rem;color:var(--muted);margin:0 0 15px}.meta{font-size:.78rem;color:#8792a0;display:flex;justify-content:space-between;gap:10px}.read{margin-top:14px;padding:0;border:0;background:none;color:var(--accent);font-weight:750;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.newsletter{margin-top:60px;padding:35px;border-radius:18px;background:#f4f7fb;display:flex;justify-content:space-between;align-items:center;gap:25px}.newsletter h2{margin:0 0 5px;letter-spacing:-.04em}.newsletter p{margin:0;color:var(--muted)}.subscribe{display:flex;gap:8px;min-width:min(390px,100%)}.subscribe input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:11px 12px}.note{font-size:.78rem;color:#7b8795;margin-top:9px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.86rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:#10182788;z-index:30;padding:20px;overflow:auto}.modal.open{display:grid;place-items:center}.dialog{background:white;border-radius:17px;max-width:720px;width:100%;padding:30px;position:relative}.close{position:absolute;right:16px;top:13px;border:0;background:var(--soft);border-radius:8px;padding:5px 10px;cursor:pointer}.dialog h2{font-size:2rem;line-height:1.15;letter-spacing:-.05em}.dialog p{color:#4f5d6d}.dialog .article-meta{color:#8a95a3;font-size:.85rem}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.newsletter{align-items:flex-start;flex-direction:column}.subscribe{min-width:0;width:100%}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.nav{height:64px}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;padding:16px 20px;background:white;border-bottom:1px solid var(--line);flex-direction:column;gap:13px}.navlinks.show{display:flex}.menu{display:block}.hero{padding:48px 0 35px}.hero h1{font-size:2.65rem}.grid{grid-template-columns:1fr}.thumb{height:155px}.newsletter{padding:24px}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#">Daily<span>Sphere</span></a>
+<nav class="navlinks" id="navlinks"><a href="#latest">Latest stories</a><a href="#categories">Categories</a><a href="#about">About</a></nav>
+<button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
+</div></header>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">A little more informed, every day</div>
+<h1>Stories that matter.<br>Ideas that move you.</h1>
+<p>Your simple place to explore technology, learning, culture, and the world around you. Fresh perspectives, without the noise.</p>
+<div class="hero-actions"><a class="btn primary" href="#latest">Explore latest stories</a><a class="btn secondary" href="#about">About DailySphere</a></div>
+</div></section>
+<main class="wrap" id="latest">
+<div class="section-head"><div><div class="eyebrow">The reading list</div><h2>Latest stories</h2><p>Discover something interesting today.</p></div></div>
+<div class="tools" id="categories">
+<div class="search"><input id="search" type="search" placeholder="Search stories..." aria-label="Search stories"></div>
+<div class="filters" id="filters">
+<button class="filter active" data-category="All">All</button><button class="filter" data-category="Technology">Technology</button><button class="filter" data-category="Education">Education</button><button class="filter" data-category="World">World</button><button class="filter" data-category="Lifestyle">Lifestyle</button>
+</div></div>
+<div class="grid" id="grid" aria-live="polite"></div>
+<section class="newsletter" id="about">
+<div><div class="eyebrow">Stay curious</div><h2>A good read, now and then.</h2><p>Join the DailySphere newsletter for new stories and useful ideas.</p></div>
+<div><form class="subscribe" id="subscribe"><input type="email" placeholder="Your email address" required aria-label="Email address"><button class="btn primary" type="submit">Subscribe</button></form><div class="note" id="subscribeNote">Demo form: no email is collected or sent.</div></div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 DailySphere. All rights reserved.</span><span>Curious minds welcome.</span></div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><article class="dialog"><button class="close" id="close" aria-label="Close article">✕</button><div class="tag" id="modalTag"></div><h2 id="modalTitle"></h2><div class="article-meta" id="modalMeta"></div><p id="modalText"></p><p><strong>Note:</strong> This is sample demo content. Replace it with your own researched articles before publishing.</p></article></div>
+<script>
+const articles=[
+{category:"Technology",icon:"💡",theme:"tech",title:"How everyday technology is changing the way we learn",summary:"From helpful digital tools to interactive lessons, technology is opening new ways to explore ideas.",date:"November 28, 2026",read:"4 min read",body:"Learning is no longer limited to a single classroom or a printed textbook. Digital tools can help students revisit difficult topics, practise at their own pace, and discover new interests. The best results come when technology supports curiosity, careful thinking, and guidance from teachers."},
+{category:"Education",icon:"📚",theme:"learn",title:"Small study habits that can make a big difference",summary:"A practical look at planning short study sessions, taking breaks, and reviewing what you learn.",date:"November 27, 2026",read:"3 min read",body:"A steady routine can make studying feel more manageable. Try choosing one clear goal for each session, keeping distractions away, and reviewing key ideas in your own words. Short breaks can help you return with better focus. Find a rhythm that is realistic and sustainable."},
+{category:"World",icon:"🌍",theme:"world",title:"Understanding the world through better questions",summary:"Good reporting starts with curiosity, context, and checking information before sharing it.",date:"November 26, 2026",read:"5 min read",body:"A headline is only the beginning of a story. To understand an issue, look for reliable sources, compare accounts, check dates, and separate confirmed facts from opinion. Asking who is affected and what context may be missing leads to a more thoughtful understanding."},
+{category:"Lifestyle",icon:"🌱",theme:"life",title:"Simple ways to make room for creativity every day",summary:"You do not need a perfect setup to start drawing, writing, building, or experimenting.",date:"November 25, 2026",read:"3 min read",body:"Creativity often begins with a small experiment. Keep a notebook of ideas, try a new approach, or spend ten minutes making something without worrying about perfection. Save what you learn from each attempt and let your interests guide the next one."},
+{category:"Technology",icon:"🔐",theme:"tech",title:"A beginner's guide to staying safer online",summary:"Build good digital habits with thoughtful sharing, strong passwords, and a pause before clicking.",date:"November 24, 2026",read:"4 min read",body:"Online safety is built from everyday choices. Use unique passwords, turn on multi-factor authentication where available, keep devices updated, and be cautious with unexpected links or requests for personal information. When something feels suspicious, pause and verify it through an official channel."},
+{category:"Education",icon:"🧠",theme:"learn",title:"Why asking questions is a powerful learning skill",summary:"Curiosity helps connect facts, reveal gaps in understanding, and turn information into knowledge.",date:"November 23, 2026",read:"3 min read",body:"Questions help you find the edges of what you know. Try asking why an idea works, how it connects to something familiar, and what evidence supports it. Explaining an answer in simple language is a useful way to check your understanding."}
+];
+let active="All";
+const grid=document.getElementById("grid"),search=document.getElementById("search");
+function render(){
+ const term=search.value.toLowerCase().trim();
+ const shown=articles.filter(a=>(active==="All"||a.category===active)&&(a.title+" "+a.summary+" "+a.category).toLowerCase().includes(term));
+ grid.innerHTML=shown.length?shown.map((a,i)=>`<article class="card"><div class="thumb ${a.theme}" aria-hidden="true">${a.icon}</div><div class="cardbody"><div class="tag">${a.category}</div><h3>${a.title}</h3><p>${a.summary}</p><div class="meta"><span>${a.date}</span><span>${a.read}</span></div><button class="read" data-index="${articles.indexOf(a)}">Read story →</button></div></article>`).join(""):'<div class="empty">No stories found. Try another search or category.</div>';
+}
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;active=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+search.addEventListener("input",render);
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-index]");if(!b)return;const a=articles[Number(b.dataset.index)];document.getElementById("modalTag").textContent=a.category;document.getElementById("modalTitle").textContent=a.title;document.getElementById("modalMeta").textContent=a.date+" · "+a.read;document.getElementById("modalText").textContent=a.body;document.getElementById("modal").classList.add("open")});
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+document.getElementById("close").addEventListener("click",closeModal);document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+document.getElementById("menu").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("show"));
+document.getElementById("subscribe").addEventListener("submit",e=>{e.preventDefault();document.getElementById("subscribeNote").textContent="Thanks for your interest! This demo is not connected to an email service.";e.target.reset()});
+render();
+</script>
+</body></html>
